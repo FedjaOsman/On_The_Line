@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#0c1420" />
+    <meta name="description" content="An immersive 360° experience tracing the human and environmental costs behind a toy." />
+    <title>ON THE LINE</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://aframe.io/releases/1.8.0/aframe.min.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="wordmark" href="#top" aria-label="ON THE LINE home">
+          <span class="wordmark-mark" aria-hidden="true">OTL</span>
+          <span class="wordmark-caption">AN IMMERSIVE EXPERIENCE - MPAD4400</span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="#main">OVERVIEW</a>
+          <a href="#film">EXPERIENCE</a>
+          <a href="#team">ABOUT US</a>
+          <a href="#research">RESEARCH</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="site-shell">
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> A 360° virtual exhibit about what products leave behind</p>
+          <h1 id="hero-title">ON<br /><span class="hero-title-bottom">THE <em>LINE.</em></span></h1>
+          <div class="hero-bottomline">
+            <p>A product's journey, seen from its orders, to the rooms where it's made, to the places where it ends.</p>
+          </div>
+        </div>
+        <div class="hero-ticker" aria-label="The film follows four stages">
+          <span>PROFIT</span><i></i><span>PRODUCTION</span><i></i><span>PROMISE</span><i></i><span>AFTERMATH</span>
+        </div>
+      </section>
+
+      <!-- OVERVIEW -->
+
+      <section class="project-section" id="project" aria-labelledby="project-title">
+        <div class="project-inner section-wrap">
+          <div class="project-heading">
+            <p class="eyebrow">ABOUT THE PROJECT</p>
+            <h2 id="project-title">A product is never<br />just a product. <br><br>There's more <br> behind every <br> purchase.</h2>
+          </div>
+          <div class="project-copy">
+            <p class="project-lede">What does it take to make a product and what happens when its lifecycle is over?</p>
+            <p>ON THE LINE is a 360° virtual exhibit about two connected costs that are easy to miss: the exploitation of workers in product production and the waste left behind when products are quickly discarded.</p>
+            <p>Our story moves from a meeting focused on profit to a factory with poor labour practices, then into the bright promise of an advertisement. It ends where the product's short life does: replaced, thrown away, and left in a landfill. All to repeat again, and again.</p>
+            <p>By placing viewers inside each scene, we invite them to look beyond the shelf and consider the people and materials otherwise overlooked.</p>
+            <div class="project-tags" aria-label="Project themes"><span>RESPONSIBILITY</span><span>LABOR</span><span>CONSUMPTION</span><span>WASTE</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIDEO -->
+
+      <section class="film-section section-wrap" id="film" aria-labelledby="film-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow section-kicker">THE 360° EXPERIENCE</p>
+            <h2 id="film-title">Look around.</h2>
+          </div>
+          <p class="section-intro">Step inside the full journey. The view is yours to move through the four stages of our exhibit, as you're guided through the story of a cycle of mass production.</p>
+        </div>
+
+        <div class="video-frame">
+          <div class="video-label">
+            <span class="video-label-title"><span class="live-ring"></span>360° VIDEO</span>
+            <a class="video-label-right" href="https://youtu.be/SvMe2CVM-wg?si=jDDy9DMzcDxJfiie">WATCH 360° ON YOUTUBE ↗</a>
+          </div>
+          <div class="video-embed local-360-embed">
+            <a-scene class="local-360-scene" embedded xr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false" loading-screen="enabled: false">
+              <a-assets>
+                <video id="local-360-source" src="media/onthelinefinal.mp4" preload="metadata" playsinline webkit-playsinline></video>
+              </a-assets>
+              <a-videosphere src="#local-360-source" autoplay="false" loop="false"></a-videosphere>
+              <a-camera look-controls="enabled: true; mouseEnabled: true; touchEnabled: true; reverseMouseDrag: true; reverseTouchDrag: true" wasd-controls="enabled: false"></a-camera>
+            </a-scene>
+            <button id="local-360-play" class="local-360-play" type="button" aria-label="Play video">
+              <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16l13-8z" /></svg>
+              <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" /></svg>
+            </button>
+            <button id="local-360-fullscreen" class="local-360-fullscreen" type="button" aria-label="Enter fullscreen" title="Enter fullscreen">
+              <svg class="enter-fullscreen-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6v2H5v4zm12-6h6v6h-2V5h-4zm4 12h2v6h-6v-2h4zM3 15h2v4h4v2H3z" /></svg>
+              <svg class="exit-fullscreen-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h2v8H3V9h6zm4 0h2v6h6v2h-8zm0 10h8v2h-6v6h-2zm-10 0h8v8H9v-6H3z" /></svg>
+            </button>
+            <div class="local-360-controls" aria-label="360 video controls">
+              <div class="local-360-controls-row">
+                <button id="local-360-audio" type="button" aria-label="Mute audio">MUTE</button>
+                <span id="local-360-time" class="local-360-time">0:00 / 0:00</span>
+                <span id="local-360-status" class="local-360-hint" role="status" aria-live="polite">DRAG TO LOOK AROUND</span>
+              </div>
+              <input id="local-360-seek" class="local-360-seek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Seek video" disabled />
+            </div>
+          </div>
+        </div>
+
+        <div class="chapter-block">
+          <div class="chapter-heading">
+            <p class="eyebrow">SCENES FROM THE JOURNEY</p>
+            <p class="chapter-hint">Click a scene to read a little more.</p>
+          </div>
+          <div class="chapters" role="group" aria-label="Film chapter guide">
+            <button class="chapter is-active" type="button" aria-pressed="true" data-title="Profits" data-copy="A business meeting makes the priority plain: the numbers come first. That decision shapes the rest of the journey.">
+              <span class="chapter-number">01</span><span class="chapter-title">Profits</span><span class="chapter-symbol" aria-hidden="true"></span>
+            </button>
+            <button class="chapter" type="button" aria-pressed="false" data-title="Production" data-copy="Inside the factory, working environments are exploitative. Look beyond the finished product and consider the people behind it.">
+              <span class="chapter-number">02</span><span class="chapter-title">Production</span><span class="chapter-symbol" aria-hidden="true"></span>
+            </button>
+            <button class="chapter" type="button" aria-pressed="false" data-title="Promise" data-copy="Upbeat advertising sells a world of effortless happiness. The publicized story of a product can be made to feel complete, but the reality is more complicated.">
+              <span class="chapter-number">03</span><span class="chapter-title">Promise</span><span class="chapter-symbol" aria-hidden="true"></span>
+            </button>
+            <button class="chapter" type="button" aria-pressed="false" data-title="Afterlife" data-copy="The product is quickly discarded and replaced. Its journey continues in a landfill, long after the excitement has moved on, serving in the name of pollution and remnants of a cycle that repeats itself.">
+              <span class="chapter-number">04</span><span class="chapter-title">Afterlife</span><span class="chapter-symbol" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="chapter-detail" aria-live="polite" aria-atomic="true">
+            <span class="detail-arrow" aria-hidden="true">↳</span>
+            <p><span id="chapter-detail-title">Profits</span><span id="chapter-detail-copy">A business meeting makes the priority plain: the numbers come first. That decision shapes the rest of the journey.</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEAM -->
+
+      <section class="team-section" id="team" aria-labelledby="team-title">
+        <div class="section-wrap">
+          <div class="old-section-head">
+            <h2 id="team-title">Our Team</h2>
+          </div>
+          <p class="team-intro">Brought to you by..</p>
+          <ol class="team-list">
+            <li>
+              <span class="member-number">Landfill Lead</span>
+              <div>
+                <h3>Alice Dunlop</h3>
+                <p>Alice led the planning, development, and production of the Landfill Scene. She created the storyboards, developed prototypes, built the 3D environment in Unity, and completed the final edit.</p>
+                <p>She also designed and built the toy box prop for the Advertisement Scene. Alice acted in the Evil Corporation Scene and helped record sound and set up lighting for the advertisement shoot.</p>
+              </div>
+            </li>
+            <li>
+              <span class="member-number">2D Animation &amp; Research</span>
+              <div>
+                <h3>Mariia Bondar</h3>
+                <p>Mariia led the research, scriptwriting, storyboarding, asset acquisition, and animation for the 2D piece. She also wrote the narration script. Inspired by <em>The Story of Stuff</em>, she sourced Canva assets, separated them in Adobe Photoshop, and animated them in Adobe After Effects. Max animated the “statement” and “newspaper” scenes.</p>
+                <p>Mariia operated the camera for the final filming of the Evil Corporation Christmas scene and most of the Advertisement Scene. Grayden and Max filmed the remaining live-action footage for the boss and advertisement scenes.</p>
+              </div>
+            </li>
+            <li>
+              <span class="member-number">Project Management &amp; Editing</span>
+              <div>
+                <h3>Max Dillabough</h3>
+                <p>Max managed the group, kept the work on track, and supported team members throughout production. Much of his work focused on the three live-action pieces. He edited the Advertisement Scene and the 2D Animated Scene and helped Mariia write the animation script.</p>
+                <p>He was one of the two cinematographers for the advertisement, designed the billboard graphic for the Landfill Scene, and appeared as the main actor in most scenes. He also narrated the 2D Animated Scene.</p>
+              </div>
+            </li>
+            <li>
+              <span class="member-number">Experience &amp; Website Development</span>
+              <div>
+                <h3>Fedja Osmanovic</h3>
+                <p>Fedja storyboarded the Advertisement Scene and created 3D models for the conveyor and an early version of the car. He brought all four scenes together in Unity, prepared the 360° video, and developed the website to showcase the experience.</p>
+              </div>
+            </li>
+            <li>
+              <span class="member-number">Conveyor Animation</span>
+              <div>
+                <h3>Grayden Hunter</h3>
+                <p>Grayden created the 3D animation for the Conveyor Scene. He also worked with Max to film live-action footage for the boss scene in Evil Corporation and the advertisement scenes.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- RESEARCH -->
+
+      <section class="research-section section-wrap" id="research" aria-labelledby="research-title">
+        <div class="old-section-head">
+          <h2 id="research-title">Research notes</h2>
+        </div>
+        <article class="research-article">
+          <p class="article-label">PROJECT RESEARCH</p>
+          <h3>The people and conditions behind toy production</h3>
+          <p>The research incorporated into the animation and used throughout the overall project is based on the resources below. Together, these reports and investigations provide evidence of ongoing exploitation of Chinese factory workers in the global toy manufacturing industry.</p>
+          <p>Across different factories and reporting periods, the sources document poor working conditions, inadequate wages, excessive working hours, worker mistreatment, and the human cost of producing toys for major brands.</p>
+          <div class="research-references-heading">
+            <h4>Sources and further reading</h4>
+          </div>
+          <ol class="research-sources">
+            <li><a href="https://www.latimes.com/archives/la-xpm-2007-aug-22-fi-toys22-story.html">Conditions in Chinese toy factories brutal, group says</a><span class="source-details">Los Angeles Times · August 22, 2007</span></li>
+            <li><a href="https://www.theguardian.com/law/2011/aug/27/disney-factory-sweatshop-suicide-claims">Disney factory faces probe into sweatshop suicide claims</a><span class="source-details">G. Chamberlain · The Guardian · August 27, 2011</span></li>
+            <li><a href="https://www.theguardian.com/business/2016/dec/04/the-grim-truth-of-chinese-factories-producing-the-wests-christmas-toys">The grim truth of Chinese factories producing the west’s Christmas toys</a><span class="source-details">G. Chamberlain · The Guardian · December 4, 2016</span></li>
+            <li><a href="https://www.scmp.com/lifestyle/article/1998203/hong-kong-firm-making-disney-toys-china-under-investigation-mistreating">Hong Kong firm making Disney toys in China under investigation for mistreating workers</a><span class="source-details">G. E. Knowles · South China Morning Post · August 3, 2016</span></li>
+            <li><a href="https://www.theguardian.com/global-development/2018/dec/06/revealed-disney-ariel-doll-earns-chinese-worker-1p">Revealed: Disney’s £35 Ariel doll earns a Chinese worker 1p</a><span class="source-details">G. Chamberlain · The Guardian · December 6, 2018</span></li>
+            <li><a href="https://www.theguardian.com/world/2026/jan/13/workers-at-chinese-factory-that-produces-labubu-toys-are-being-exploited-says-ngo">Workers at Chinese factory that produces Labubu toys are being exploited, says NGO</a><span class="source-details">A. Hawkins · The Guardian · January 13, 2026</span></li>
+            <li><a href="https://chinalaborwatch.org/barbie-mickey-mouse-optimus-prime-thomas-the-tank-engine-who-else-continues-to-exploit-toy-workers/">Barbie, Mickey Mouse, Optimus Prime, Thomas the Tank Engine: Who else continues to exploit toy workers?</a><span class="source-details">China Labor Watch · November 18, 2014</span></li>
+            <li><a href="https://chinalaborwatch.org/labubu-unboxed-the-labor-behind-the-global-toy-phenomenon/">Labubu, unboxed: The labor behind the global toy phenomenon</a><span class="source-details">China Labor Watch · January 17, 2026</span></li>
+            <li><a href="https://www.business-humanrights.org/en/latest-news/china-multiple-labour-violations-found-in-toy-manufacturer-supplying-for-pop-mart/">China: Multiple labour violations found in toy manufacturer supplying for Pop Mart</a><span class="source-details">Business &amp; Human Rights Resource Centre · January 13, 2026</span></li>
+            <li><a href="https://www.ethicalsupplychain.org/news-events/icti-ethical-toy-program-to-become-the-ethical-supply-chain-program">ICTI Ethical Toy Program to become the Ethical Supply Chain Program</a><span class="source-details">Ethical Supply Chain Program · February 15, 2024</span></li>
+            <li><a href="https://impact.disney.com/resources/public-concerns-in-facilities-making-disney-branded-products/">Public concerns in facilities making Disney-branded products</a><span class="source-details">The Walt Disney Company · n.d.</span></li>
+            <li><a href="https://www.bbc.com/news/articles/cn4037v0w12o">Labubu toy manufacturer exploited workers, labour group claims</a><span class="source-details">O. Chia · BBC News · January 15, 2026</span></li>
+            <li><a href="https://www.humanrightsresearch.org/post/labubu-factories-linked-to-exploitation-of-underage-workers">Labubu factories linked to exploitation of underage workers</a><span class="source-details">P. Clarkin · Human Rights Research Center · January 16, 2026</span></li>
+          </ol>
+        </article>
+      </section>
+
+      <section class="closing section-wrap" aria-label="Closing thought">
+        <a href="#film" class="text-link">Return to Exhibit</a>
+      </section>
+    </main>
+
+    <footer id="footer" class="site-footer">
+      <a class="footer-brand" href="#top">ON THE LINE</a>
+      <p>An immersive project about products, labor, and what we leave behind.</p>
+      <div class="footer-meta"><span>© <span id="year">2026</span> ON THE LINE - MPAD4400</span><a href="#top">BACK TO TOP <span aria-hidden="true">↑</span></a></div>
+    </footer>
+    </div>
+  </body>
+</html>
